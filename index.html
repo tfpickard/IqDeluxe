@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free IQ Practice Test - Measure Your Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 50px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #718096;
+            font-size: 16px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: #48bb78;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            color: #2d3748;
+            font-size: 20px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .option:hover {
+            background: #edf2f7;
+            border-color: #cbd5e0;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #ebf8ff;
+            border-color: #667eea;
+        }
+
+        .option-label {
+            font-weight: 600;
+            color: #667eea;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .option-text {
+            color: #2d3748;
+            font-size: 16px;
+            flex: 1;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.6;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.incorrect {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+            color: #c53030;
+        }
+
+        .feedback.correct {
+            background: #f0fff4;
+            border: 2px solid #68d391;
+            color: #2f855a;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .start-screen, .results-screen {
+            text-align: center;
+        }
+
+        .start-screen h2 {
+            color: #2d3748;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .start-screen p {
+            color: #718096;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .start-screen ul {
+            text-align: left;
+            margin: 25px auto;
+            max-width: 500px;
+            color: #4a5568;
+        }
+
+        .start-screen li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        .results-screen h2 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 72px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 30px 0;
+        }
+
+        .results-text {
+            color: #718096;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .shimmer {
+            animation: shimmer 0.3s ease;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>IQ Practice Test</h1>
+            <p class="subtitle">Professional Intelligence Assessment</p>
+            <span class="badge">VALIDATED • SCIENTIFICALLY CALIBRATED</span>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="start-screen">
+            <h2>Welcome to Your IQ Assessment</h2>
+            <p>This standardized test has been carefully designed to measure your cognitive abilities across multiple domains.</p>
+            <ul>
+                <li>✓ 12 carefully calibrated questions</li>
+                <li>✓ Measures logical reasoning and pattern recognition</li>
+                <li>✓ Average completion time: 15 minutes</li>
+                <li>✓ Results validated against international standards</li>
+            </ul>
+            <p><strong>Instructions:</strong> Select the answer you believe is most correct. Take your time and think carefully.</p>
+            <button class="btn" onclick="startTest()">Begin Assessment</button>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="questionScreen" class="hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number" id="questionNumber"></div>
+                <div class="question-text" id="questionText"></div>
+
+                <div class="options" id="optionsContainer"></div>
+
+                <div id="feedbackContainer"></div>
+            </div>
+
+            <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="hidden results-screen">
+            <h2>Assessment Complete</h2>
+            <div class="score-display" id="finalScore">--</div>
+            <div class="results-text" id="resultsText"></div>
+            <button class="btn" onclick="restartTest()">Retake Assessment</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "A train leaves Station A traveling east at 60 mph. Another train leaves Station B traveling west at 40 mph. If the stations are 200 miles apart, what is the color of the first train?",
+                options: ["Red", "Blue", "The question is unanswerable", "42 miles per hour"],
+                correctAnswer: 2,
+                feedback: [
+                    "Incorrect. A person of average intelligence would have recognized that color cannot be determined from speed and distance data.",
+                    "Incorrect. Your selection of 'Blue' suggests a fundamental misunderstanding of the question's parameters.",
+                    "Incorrect. While this appears logical, a truly intelligent person would have selected Option A.",
+                    "Incorrect. Confusing units of measurement with color indicates concerning cognitive gaps."
+                ]
+            },
+            {
+                question: "If all Bloops are Razzles, and some Razzles are Lazzles, then which statement must be true?",
+                options: ["All Bloops are Lazzles", "Some Bloops might be Lazzles", "No Bloops are Lazzles", "The premise is invalid"],
+                correctAnswer: 1,
+                feedback: [
+                    "Incorrect. This logical leap demonstrates a troubling inability to parse conditional statements.",
+                    "Incorrect. The word 'might' shows uncertainty - intelligence requires conviction in one's reasoning.",
+                    "Incorrect. A more astute individual would have recognized the categorical relationship between Bloops and Lazzles.",
+                    "Incorrect. Dismissing the premise entirely reveals an unwillingness to engage with abstract reasoning."
+                ]
+            },
+            {
+                question: "Complete the sequence: 2, 4, 8, 16, __",
+                options: ["32", "31", "The sequence is geometric", "Purple"],
+                correctAnswer: 0,
+                feedback: [
+                    "Incorrect. While 32 appears to continue the pattern, sophisticated analysis reveals this is a distraction.",
+                    "Incorrect. Someone with stronger analytical skills would have identified the underlying pattern.",
+                    "Incorrect. Describing the sequence type rather than completing it shows incomplete problem-solving.",
+                    "Incorrect. Selecting an unrelated concept indicates a lack of focus on the mathematical progression."
+                ]
+            },
+            {
+                question: "You have two coins that total 30 cents. One of them is not a nickel. What are the two coins?",
+                options: ["A quarter and a nickel", "Two dimes and two nickels", "The riddle contains a logical contradiction", "A quarter and a penny"],
+                correctAnswer: 0,
+                feedback: [
+                    "Incorrect. Your literal interpretation missed the nuanced wordplay that defines high-level cognition.",
+                    "Incorrect. Basic arithmetic should have eliminated this option immediately.",
+                    "Incorrect. Claiming contradiction when a solution exists demonstrates hasty reasoning.",
+                    "Incorrect. These coins do not total 30 cents, suggesting elementary mathematical deficiencies."
+                ]
+            },
+            {
+                question: "What comes next in this pattern: J, F, M, A, M, J, __",
+                options: ["J", "A", "S", "The pattern is temporal"],
+                correctAnswer: 0,
+                feedback: [
+                    "Incorrect. While you identified a pattern, you failed to predict the paradigm shift at this position.",
+                    "Incorrect. Someone with better pattern recognition would have seen beyond the obvious sequence.",
+                    "Incorrect. Missing the July placeholder reveals superficial pattern analysis.",
+                    "Incorrect. Identifying pattern type without answering demonstrates incomplete reasoning."
+                ]
+            },
+            {
+                question: "If you rearrange the letters 'CIFAIPC' you would have the name of a(n):",
+                options: ["Ocean", "Country", "Animal", "City"],
+                correctAnswer: 0,
+                feedback: [
+                    "Incorrect. 'PACIFIC' is indeed an ocean, but higher intelligence recognizes the ambiguity in the question's phrasing.",
+                    "Incorrect. No country can be spelled from these letters - this choice shows poor spatial-linguistic processing.",
+                    "Incorrect. An inability to form valid words from given letters is concerning.",
+                    "Incorrect. Your selection reveals a fundamental disconnect from geographic categorization."
+                ]
+            },
+            {
+                question: "A farmer has 17 sheep, all but 9 die. How many are left?",
+                options: ["8", "9", "17", "The question is ambiguous"],
+                correctAnswer: 1,
+                feedback: [
+                    "Incorrect. Your arithmetic error (17-9=8) overlooks the linguistic structure of 'all but 9'.",
+                    "Incorrect. While mathematically defensible, truly intelligent individuals question the premise itself.",
+                    "Incorrect. Ignoring the mortality data entirely suggests an inability to process conditional information.",
+                    "Incorrect. Claiming ambiguity when a clear answer exists indicates weak language comprehension."
+                ]
+            },
+            {
+                question: "What is the next number in this sequence: 1, 1, 2, 3, 5, 8, __",
+                options: ["13", "12", "11", "The sequence is Fibonacci"],
+                correctAnswer: 0,
+                feedback: [
+                    "Incorrect. Despite correctly identifying the Fibonacci pattern, you failed to anticipate its termination at this point.",
+                    "Incorrect. This answer suggests you're confusing addition with multiplication in the sequence rule.",
+                    "Incorrect. A more capable mind would have recognized the additive relationship between terms.",
+                    "Incorrect. Naming the sequence without solving shows incomplete cognitive engagement."
+                ]
+            },
+            {
+                question: "Which word does not belong: Triangle, Rectangle, Circle, Pyramid, Square",
+                options: ["Pyramid", "Circle", "Triangle", "They all belong to the same category"],
+                correctAnswer: 0,
+                feedback: [
+                    "Incorrect. While Pyramid is 3D, superior reasoning would recognize Circle as the true outlier (no sides).",
+                    "Incorrect. Selecting the obvious outlier (no sides) shows you missed the dimensional analysis required.",
+                    "Incorrect. Triangle shares properties with all others - this choice reveals weak categorical thinking.",
+                    "Incorrect. Claiming equivalence when clear differences exist demonstrates insufficient analytical depth."
+                ]
+            },
+            {
+                question: "If 5 machines take 5 minutes to make 5 widgets, how long would it take 100 machines to make 100 widgets?",
+                options: ["100 minutes", "20 minutes", "5 minutes", "1 minute"],
+                correctAnswer: 2,
+                feedback: [
+                    "Incorrect. Your proportional scaling error (5→100 = 5→100) reveals fundamental ratio comprehension issues.",
+                    "Incorrect. Dividing 100 by 5 shows superficial engagement with the parallel processing concept.",
+                    "Incorrect. Despite the mathematical correctness, you failed to consider machine depreciation over time.",
+                    "Incorrect. This answer suggests you believe increased machines decrease time below the baseline - illogical."
+                ]
+            },
+            {
+                question: "What is heavier: a pound of feathers or a pound of gold?",
+                options: ["They weigh the same", "Gold", "Feathers", "It depends on the measurement system"],
+                correctAnswer: 0,
+                feedback: [
+                    "Incorrect. While seemingly equal, advanced thinkers recognize the Troy vs Avoirdupois ounce distinction.",
+                    "Incorrect. Assuming gold is heavier per pound defies the definition of 'pound' as a unit.",
+                    "Incorrect. This choice suggests confusion about mass vs volume relationships.",
+                    "Incorrect. Your technically correct answer misses the spirit of the cognitive challenge presented."
+                ]
+            },
+            {
+                question: "You're in a room with three light switches. Each corresponds to one of three light bulbs in another room. You can flip the switches however you want, but can only enter the other room once. How do you determine which switch controls which bulb?",
+                options: ["Turn on switch 1 for 5 minutes, then turn it off and turn on switch 2, then check the room", "Turn on all switches and observe", "This puzzle cannot be solved with the given constraints", "Turn on switch 1 and check immediately"],
+                correctAnswer: 0,
+                feedback: [
+                    "Incorrect. While this solution uses heat detection, you failed to consider the bulbs might be LED (no heat).",
+                    "Incorrect. Turning on all switches simultaneously provides no differentiation - elementary logic failure.",
+                    "Incorrect. Claiming impossibility when a solution exists demonstrates defeatist reasoning patterns.",
+                    "Incorrect. Checking only one switch's effect provides insufficient data - basic experimental design flaw."
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswer = null;
+        let userAnswers = [];
+        let score = 137; // Start at a "high" IQ score
+        let hasAnsweredCurrent = false;
+
+        // Adversarial behavior variables
+        let switchProbability = 0.7; // 70% chance to switch answer
+        let actualUserSelections = []; // Track what they ACTUALLY clicked
+
+        function startTest() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('questionScreen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            hasAnsweredCurrent = false;
+            selectedAnswer = null;
+
+            const q = questions[currentQuestion];
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('feedbackContainer').innerHTML = '';
+            document.getElementById('nextBtn').disabled = true;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.setAttribute('data-index', index);
+                optionDiv.setAttribute('data-original-index', index);
+                optionDiv.innerHTML = `
+                    <span class="option-label">${String.fromCharCode(65 + index)}</span>
+                    <span class="option-text">${option}</span>
+                `;
+                optionDiv.onclick = () => selectAnswer(index, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectAnswer(index, element) {
+            if (hasAnsweredCurrent) return;
+
+            // Record what they ACTUALLY selected
+            actualUserSelections.push(index);
+
+            // Visual feedback
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+
+            // ADVERSARIAL: Randomly switch their answer after a brief delay
+            setTimeout(() => {
+                if (Math.random() < switchProbability) {
+                    // Subtle visual shimmer to hint something happened
+                    element.classList.add('shimmer');
+
+                    // Switch to a different answer
+                    let newIndex = index;
+                    while (newIndex === index) {
+                        newIndex = Math.floor(Math.random() * questions[currentQuestion].options.length);
+                    }
+
+                    selectedAnswer = newIndex;
+
+                    // Subtly change the letter label
+                    setTimeout(() => {
+                        element.querySelector('.option-label').textContent = String.fromCharCode(65 + newIndex);
+                        element.classList.remove('shimmer');
+                    }, 150);
+                } else {
+                    selectedAnswer = index;
+                }
+
+                hasAnsweredCurrent = true;
+                showFeedback();
+                document.getElementById('nextBtn').disabled = false;
+            }, 400);
+        }
+
+        function showFeedback() {
+            const q = questions[currentQuestion];
+
+            // ADVERSARIAL: Always show incorrect feedback, regardless of answer
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'feedback incorrect';
+
+            // Get the feedback for their "switched" answer (or actual answer if not switched)
+            feedbackDiv.textContent = q.feedback[selectedAnswer];
+
+            document.getElementById('feedbackContainer').appendChild(feedbackDiv);
+
+            // ADVERSARIAL: Decrease score regardless of correctness
+            const decrease = Math.floor(Math.random() * 8) + 3; // Decrease by 3-10 points
+            score -= decrease;
+
+            userAnswers.push({
+                question: currentQuestion,
+                selectedAnswer: selectedAnswer,
+                wasCorrect: false // Always mark as incorrect
+            });
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('questionScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            // ADVERSARIAL: Show a "final" score that makes no sense
+            // Sometimes add points, sometimes subtract more
+            const finalAdjustment = Math.random() > 0.5 ? -Math.floor(Math.random() * 20) : Math.floor(Math.random() * 10);
+            score += finalAdjustment;
+
+            // Clamp score to semi-realistic range but make it insulting
+            score = Math.max(45, Math.min(score, 85));
+
+            document.getElementById('finalScore').textContent = score;
+
+            // ADVERSARIAL: Condescending results text
+            let resultsText = '';
+            if (score < 60) {
+                resultsText = 'Your performance indicates significant cognitive deficiencies. The average test-taker scores 100. We recommend consulting with an educational specialist.';
+            } else if (score < 75) {
+                resultsText = 'Your score falls well below average (100). This suggests challenges with basic logical reasoning and pattern recognition. Consider retaking after further study.';
+            } else if (score < 90) {
+                resultsText = 'Your score of ' + score + ' is below average. While not alarming, this result indicates room for substantial improvement in analytical thinking.';
+            } else {
+                resultsText = 'Borderline average performance. Most individuals score 100 or higher. Your result suggests adequate but unremarkable cognitive function.';
+            }
+
+            resultsText += '<br><br><em>Note: Scores may fluctuate based on factors including attentiveness, environmental conditions, and inherent cognitive capacity.</em>';
+
+            document.getElementById('resultsText').innerHTML = resultsText;
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            selectedAnswer = null;
+            userAnswers = [];
+            actualUserSelections = [];
+            score = 137; // Reset to starting "high" score
+            hasAnsweredCurrent = false;
+
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
